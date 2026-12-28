@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abbasqulu ağa Bakıxanov | Ədəbiyyat və Hikmət</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf7f2;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .poem-title, .quote-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Boya sıçraması (Paint Splash) effektləri */
+        .paint-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            z-index: 0;
+            opacity: 0.45;
+            pointer-events: none;
+            animation: floatBlob 10s infinite alternate ease-in-out;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, -25px) scale(1.08); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+        }
+
+        .splash-border {
+            position: relative;
+        }
+        .splash-border::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(45deg, #ec4899, #8b5cf6, #3b82f6, #f59e0b);
+            border-radius: 1.75rem;
+            z-index: -1;
+            opacity: 0.7;
+            filter: blur(6px);
+        }
+
+        .dict-badge {
+            transition: all 0.25s ease;
+        }
+        .dict-badge:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Sətirarası şeir animasiyası */
+        .stanza {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .stanza:hover {
+            transform: translateX(6px);
+            border-left-color: #8b5cf6;
+            background-color: rgba(139, 92, 246, 0.04);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-fuchsia-500 selection:text-white">
+
+    <!-- Arxa fondakı rəngli boya sıçramaları (Literary Paint Splashes) -->
+    <div class="paint-blob bg-fuchsia-400 w-72 h-72 md:w-96 md:h-96 -top-10 -left-16"></div>
+    <div class="paint-blob bg-amber-300 w-64 h-64 md:w-80 md:h-80 top-40 right-0" style="animation-delay: -3s;"></div>
+    <div class="paint-blob bg-cyan-400 w-80 h-80 top-1/2 -left-20" style="animation-delay: -5s;"></div>
+    <div class="paint-blob bg-violet-500 w-72 h-72 bottom-40 right-10" style="animation-delay: -2s;"></div>
+
+    <!-- Üst Naviqasiya -->
+    <header class="sticky top-0 z-50 glass-card border-b border-gray-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2 font-bold text-lg sm:text-xl tracking-tight text-gray-900">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-fuchsia-600 via-purple-600 to-amber-500 text-white flex items-center justify-center shadow-md font-serif">B</span>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-purple-700 to-pink-600 font-serif">Bakıxanov</span>
+            </a>
+            <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-gray-700">
+                <a href="#bio" class="hover:text-purple-600 transition">Həyatı</a>
+                <a href="#works" class="hover:text-purple-600 transition">Əsərləri</a>
+                <a href="#poem" class="hover:text-purple-600 transition">Ümidin boşa çıxması</a>
+                <a href="#dictionary" class="hover:text-purple-600 transition">Lüğət</a>
+            </nav>
+            <a href="#poem" class="sm:hidden px-3 py-1.5 rounded-full bg-purple-600 text-white text-xs font-semibold shadow-md">Şeiri oxu</a>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-16 sm:space-y-24">
+
+        <!-- HERO BÖLMƏSİ -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-100 via-purple-100 to-amber-100 border border-purple-200 text-purple-800 text-xs sm:text-sm font-semibold shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+                    Azərbaycan Ədəbiyyatı • Qüdsi (1794/1797–1847)
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight text-gray-900">
+                    Abbasqulu ağa <br>
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-600 via-violet-600 to-amber-500">
+                        Bakıxanov
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Görkəmli alim, tarixçi, şair, mütəfəkkir və maarifçi. Onun qələmindən süzülən misralar sanki ədəbiyyat səmasına rəngarəng boya kimi sıçrayaraq nəsillərə hikmət və mənəvi dəyərlər bəxş edib.
+                </p>
+
+                <!-- Hikmətli Sitat -->
+                <blockquote class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-fuchsia-500 text-left relative overflow-hidden">
+                    <span class="absolute -top-4 right-4 text-8xl font-serif text-purple-100 select-none">”</span>
+                    <p class="quote-font italic text-gray-800 text-base sm:text-lg relative z-10 leading-relaxed">
+                        “Ey mənim əzizim! Sən insansan. İnsan dünyada hər şeydən üstün yaranmışdır. İnsanlar arasında kim çox bilikli və iş bilən olsa, həmişə hörmətli olar. Deməli, iş bilmək və yaxşılıq etmək qaydalarını o adamlardan öyrənmək lazımdır ki, onlar həyatda təcrübəli və qabiliyyətli olmuşlar. Belə adamların sözləri bizə nəsihətdir”.
+                    </p>
+                </blockquote>
+
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#poem" class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold shadow-lg shadow-purple-500/30 hover:scale-105 transition">
+                        “Ümidin boşa çıxması” şeiri
+                    </a>
+                    <a href="#bio" class="px-6 py-3 rounded-xl glass-card text-gray-800 font-semibold border border-gray-300 hover:border-purple-400 hover:text-purple-700 transition">
+                        Şəxsi məlumatlar
+                    </a>
+                </div>
+            </div>
+
+            <!-- Portret / Bədii Çərçivə -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="splash-border rounded-3xl w-full max-w-sm">
+                    <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl relative overflow-hidden text-center">
+                        <!-- Dekorativ SVG Boya ləkəsi -->
+                        <svg class="absolute -top-8 -right-8 w-36 h-36 text-pink-200/70" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,72.4,41.6C63.4,54,51,64.2,37.1,71.8C23.2,79.4,7.8,84.4,-7.3,83.1C-22.4,81.8,-37.2,74.2,-50.1,64.1C-63,54,-74,41.4,-80.2,26.8C-86.4,12.2,-87.8,-4.4,-83.2,-19.6C-78.6,-34.8,-68,-48.6,-54.8,-56.3C-41.6,-64,-25.8,-65.6,-11.4,-68.9C3,-72.2,16,-77.2,30.6,-83.6L44.7,-76.4Z" transform="translate(100 100)" />
+                        </svg>
+                        
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-indigo-600 p-1.5 shadow-xl mb-5 relative z-10">
+                            <div class="w-full h-full rounded-full bg-[#fdf8f0] flex flex-col items-center justify-center p-4">
+                                <span class="text-5xl sm:text-6xl font-serif font-extrabold bg-clip-text text-transparent bg-gradient-to-br from-purple-800 to-pink-600">Qüdsi</span>
+                                <span class="text-xs uppercase tracking-widest text-gray-500 mt-1 font-semibold">1797 — 1847</span>
+                            </div>
+                        </div>
+
+                        <h2 class="text-2xl font-bold text-gray-900">Abbasqulu ağa Bakıxanov</h2>
+                        <p class="text-sm text-purple-700 font-medium mt-1">Şair • Tarixçi • Alim • Maarifçi</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-gray-100 text-center">
+                            <div>
+                                <div class="text-lg font-bold text-pink-600">Quba</div>
+                                <div class="text-[11px] text-gray-500">Fəaliyyət yeri</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-bold text-purple-600">Qüdsi</div>
+                                <div class="text-[11px] text-gray-500">Təxəllüsü</div>
+                            </div>
+                            <div>
+                                <div class="text-lg font-bold text-amber-600">Məkkə</div>
+                                <div class="text-[11px] text-gray-500">Vəfatı (Vadi-Fatimə)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ŞƏXSİ MƏLUMATLAR (BIOQRAFİYA) -->
+        <section id="bio" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Şəxsi Məlumatlar və Həyatı</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-fuchsia-500 via-purple-500 to-amber-500 mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-pink-500 hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl mb-4">📜</div>
+                    <h3 class="text-xl font-bold mb-2">Doğumu və Ailəsi</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        1794-cü (bəzi dərsliklərdə 1797) ildə Bakının Əmircan (Xilə) kəndində anadan olmuşdur. Atası II Mirzə Məhəmməd xan, anası isə Sofiya xanım idi. Uşaqlığını Qubanın Əmsar kəndində keçirmiş, dərin təhsil almışdır.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-purple-500 hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-4">📚</div>
+                    <h3 class="text-xl font-bold mb-2">Təhsili və Dillər</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Ərəb və fars dillərini mükəmməl öyrənmiş, sonralar rus və fransız dillərinə də yiyələnmişdir. Şərq və Qərb mədəniyyətini sintez edən ilk Azərbaycan ziyalılarından biri hesab olunur.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-t-4 border-amber-500 hover:shadow-xl transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">🌍</div>
+                    <h3 class="text-xl font-bold mb-2">Elmi və Səyahətləri</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        O, Azərbaycan tarix elminin banilərindən biridir. Qubada “Gülüstan” ədəbi məclisini yaratmış, Şərq ölkələrinə və Avropaya səyahətlər etmiş, Məkkə ziyarətindən qayıdarkən 1847-ci ildə vəfat etmişdir.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ƏSƏRLƏRİ -->
+        <section id="works" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Məşhur Əsərləri</h2>
+                <div class="w-24 h-1.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-gradient-to-br from-fuchsia-600 to-purple-700 text-white rounded-2xl p-6 shadow-lg transform hover:-translate-y-1 transition">
+                    <div class="text-xs uppercase tracking-wider opacity-80 font-semibold">Tarix • 1841</div>
+                    <h3 class="text-xl font-bold mt-2">Gülüstani-İrəm</h3>
+                    <p class="text-sm opacity-90 mt-2">Azərbaycan və Dağıstanın qədim dövrlərdən 1813-cü ilə qədərki tarixinə həsr olunmuş möhtəşəm əsər.</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-6 shadow-lg transform hover:-translate-y-1 transition">
+                    <div class="text-xs uppercase tracking-wider opacity-80 font-semibold">Əxlaq • Nəsihət</div>
+                    <h3 class="text-xl font-bold mt-2">Təhzibül-əxlaq</h3>
+                    <p class="text-sm opacity-90 mt-2">İnsanların mənəvi kamilliyi, əxlaqi dəyərlər və cəmiyyətdə davranış qaydaları haqqında traktat.</p>
+                </div>
+                <div class="bg-gradient-to-br from-cyan-500 to-blue-600 text-white rounded-2xl p-6 shadow-lg transform hover:-translate-y-1 transition">
+                    <div class="text-xs uppercase tracking-wider opacity-80 font-semibold">Bədii Nəsr</div>
+                    <h3 class="text-xl font-bold mt-2">Kitabi-Əsgəriyyə</h3>
+                    <p class="text-sm opacity-90 mt-2">Azərbaycan ədəbiyyatında ilk realist hekayələrdən biri, saf məhəbbət və sədaqət mövzusunda.</p>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-6 shadow-lg transform hover:-translate-y-1 transition">
+                    <div class="text-xs uppercase tracking-wider opacity-80 font-semibold">Şeir • Hikmət</div>
+                    <h3 class="text-xl font-bold mt-2">Mişkatül-ənvar</h3>
+                    <p class="text-sm opacity-90 mt-2">İnsanlara yol göstərən, dərin fəlsəfi və dini-əxlaqi fikirlərlə zəngin mənzum əsər.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- "ÜMİDİN BOŞA ÇIXMASI" POEMASI -->
+        <section id="poem" class="space-y-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 border border-purple-100 relative overflow-hidden">
+                <!-- Dekorativ boya effekti -->
+                <div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-pink-200/50 to-transparent rounded-bl-full pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-cyan-200/50 to-transparent rounded-tr-full pointer-events-none"></div>
+
+                <div class="text-center max-w-2xl mx-auto mb-10 relative z-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-widest mb-3">
+                        Dərslikdən • İxtisarla
+                    </span>
+                    <h2 class="poem-title text-3xl sm:text-5xl font-extrabold text-gray-900">
+                        ÜMİDİN BOŞA ÇIXMASI
+                    </h2>
+                    <p class="text-gray-500 mt-2 text-sm sm:text-base">
+                        Mənəvi dəyərlər, yaşayan hikmətlər — Bağban Həsənin ibrətamiz əhvalatı
+                    </p>
+                </div>
+
+                <!-- Şeirin misraları (2 sütunlu responsiv düzülüş) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5 text-gray-800 text-sm sm:text-base leading-relaxed relative z-10">
+                    
+                    <div class="space-y-4">
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            İş bilən, ağıllı, qoca bir <strong class="text-purple-700">dehqan</strong><br>
+                            Bir gecə söylədi belə bir dastan:
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Ki, Həsən adında bir kəndli vardı,<br>
+                            Bağbanlıq edərək rahat yaşardı.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Dünyanın qəmindən ürəyi azad,<br>
+                            Əkindən başqa şey eyləməzdi yad.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            O, məhsul alardı <strong class="text-purple-700">cüzi</strong>, bir qədər,<br>
+                            Xərcinə çatardı güclə, birtəhər.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Xeyirxah bir qərib Həsəni gördü,<br>
+                            Ona çox qəribə bir toxum verdi.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Həsən əkdi onu, çəkdi çox zəhmət,<br>
+                            Yetişdi bir neçə alma, nəhayət.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Heç kəs belə alma görməmiş, yəqin,<br>
+                            Onda ətri vardı gözəl güllərin...
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            ...Həsən çox dəyərli gördükdə barı<br>
+                            Bilmədi, nə etsin bu almaları.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            <strong class="text-purple-700">Əqlinə</strong> gəlirdi onun min xəyal,<br>
+                            Gah dedi: “Ver, yesin qoy <strong class="text-purple-700">əhli-əyal</strong>”.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Gah dedi: “Gəl göndər dosta <strong class="text-purple-700">ərməğan</strong>,<br>
+                            Qalsınlar belə bir almaya heyran”.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Gah da pul qazanmaq gəldi niyyətə,<br>
+                            Dedi ki, sataram baha qiymətə.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Axırda o gəldi belə qərara:<br>
+                            “Layiqdir bu alma hökmdarlara”.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Qəlbini bəzədi min rəngli xəyal,<br>
+                            Sudakı köpüktək coşdu ehtimal.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Zənn etdi sevinər buna hökmdar,<br>
+                            Eləyər ölkədə onu bəxtiyar.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Belə xoş ümidlə, yüksək xəyalla<br>
+                            Yönəldi şəhərə, gördü, cəlalla
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Şah çıxır səfərə, tələsik Həsən<br>
+                            Şaha təqdim etdi almaları şən.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Şah fərman verdi o, sarayda qalsın,<br>
+                            Qayıdan zaman bir mükafat alsın.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Lakin <strong class="text-purple-700">xadimləri bədcinsdi</strong> tamam,<br>
+                            Həmişə avara, <strong class="text-purple-700">naməkbəhəram</strong>.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Nə xalq, nə də dövlət düşürdü yada,<br>
+                            Bir qızıl-gümüşdü məqsəd dünyada.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            O uca qapıda çox alçaqdılar,<br>
+                            Xidmətdə daima zalım, <strong class="text-purple-700">cəfakar</strong>.
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Belə alçaqların əlində ikən<br>
+                            Gör necə bəlaya rast gəldi Həsən.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Saxlayıb müxtəlif evlərdə <strong class="text-purple-700">miskin</strong>,<br>
+                            Evindən saldılar onu didərgin.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Yorulub belə bir işdən, nəhayət,<br>
+                            Zindana salaraq oldular rahət.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Həsən, o <strong class="text-purple-700">binəva</strong>, o yazıq Həsən,<br>
+                            Sonsuz əzab çəkdi qəlbində şivən.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Gün keçdi, ay keçdi, gəldi hökmdar,<br>
+                            Həsənin halından olub xəbərdar
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Əmr etdi, hüzura gəlsin o bağban.<br>
+                            Təəssüf eyləyib bu işə <strong class="text-purple-700">sultan</strong>
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Hökm etdi, açsınlar ta xəzinəni,<br>
+                            Salsınlar oraya təkcə Həsəni.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Könlü nə istəsə, götürsün dövlət,<br>
+                            Bəlkə, yaddan çıxa çəkdiyi zillət.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Girdi xəzinəyə tək-tənha Həsən,<br>
+                            Heyrətə düşdü o bu xəzinədən.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Bircə şey alsaydı, ömrünə bəsdi,<br>
+                            Lakin daş-qaşlardan tamahı kəsdi.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Götürdü iki şey ancaq oradan:<br>
+                            Biri balta idi, biri də Quran.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Bu xəbər çatdıqda şaha qaldı mat,<br>
+                            Çağırıb danladı, etdi <strong class="text-purple-700">iltifat</strong>.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Dedi: “Ey <strong class="text-purple-700">divanə</strong>, bu fürsət bir də<br>
+                            Əlinə düşərmi sənin ömürdə?
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Sonralar bu işdən olsan peşiman,<br>
+                            Bir fayda gətirməz bu sənə, inan!
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Fürsəti itirməz ağıllılar bil,<br>
+                            Qayıt xəzinəyə, gözlərini sil!
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Qiymətdə ən böyük bir <strong class="text-purple-700">cəvahir</strong> al,<br>
+                            Gedib öz dərdinin əlacına qal!”
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Şaha təzim edib söylədi Həsən:<br>
+                            “Bunlardan özgə şey istəmirəm mən.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Baltayla kəsərəm ağacı əvvəl,<br>
+                            Ki, odur gətirən başıma əngəl.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Deyərəm, and içsin nəslim Qurana,<br>
+                            Ümid bağlamasın heç bir sultana.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Nə arzu etmişdim, noldu nəhayət,<br>
+                            Qoy onlar halımdan alsınlar <strong class="text-purple-700">ibrət</strong>.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg bg-purple-50/70 border-l-4 border-purple-500">
+                            Kim razı qalmasa, öz xoş halından,<br>
+                            Varına qənaət etməyən insan<br>
+                            Tamahla, həsədlə yaşasa ancaq,<br>
+                            Şadlığı dəyişib əzab olacaq”.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Ey Qüdsi, sən də gəl bundan ibrət al,<br>
+                            Bu sonsuz arzunu bir hüduda sal.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Gəl etmə bu <strong class="text-purple-700">mənsəb, cəlala</strong> nəzər,<br>
+                            Kim çatdı arzuya sonuna qədər?!
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Belə tamahkarlıq nəyə gərəkdir?<br>
+                            Səadət əlinə düşməyəcəkdir.
+                        </div>
+                        <div class="stanza pl-3 py-1 rounded-r-lg">
+                            Özünə nə lazım bu zülmü <strong class="text-purple-700">sitəm</strong>,<br>
+                            Çox pay istəyənə <strong class="text-purple-700">ruzi</strong> olar kəm...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LÜĞƏT (Çətin Sözlərin İzahı) -->
+        <section id="dictionary" class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Sözlər Tanışdırmı? (Lüğət)</h2>
+                <p class="text-gray-600 text-sm mt-2">Şeirdə işlənən çətin və köhnəlmiş sözlərin izahı</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-purple-200 shadow-sm text-sm"><strong class="text-purple-700">Dehqan</strong> — kəndli, əkinçi</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-pink-200 shadow-sm text-sm"><strong class="text-pink-600">Cüzi</strong> — az, azacıq</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-amber-200 shadow-sm text-sm"><strong class="text-amber-600">Əhli-əyal</strong> — ailə, arvad-uşaq</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-cyan-200 shadow-sm text-sm"><strong class="text-cyan-600">Ərməğan</strong> — hədiyyə, sovqat</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-indigo-200 shadow-sm text-sm"><strong class="text-indigo-600">Bədcins</strong> — xasiyyəti pis</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-rose-200 shadow-sm text-sm"><strong class="text-rose-600">Naməkbəhəram</strong> — nankor, yaxşılıq bilməyən</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-purple-200 shadow-sm text-sm"><strong class="text-purple-700">Cəfakar</strong> — zülm edən, zalım</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-emerald-200 shadow-sm text-sm"><strong class="text-emerald-600">Miskin / Binəva</strong> — yazıq, kasıb</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-blue-200 shadow-sm text-sm"><strong class="text-blue-600">İltifat</strong> — mehribanlıq, xoş üz</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-orange-200 shadow-sm text-sm"><strong class="text-orange-600">Divanə</strong> — dəli, ağlını itirmiş</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-fuchsia-200 shadow-sm text-sm"><strong class="text-fuchsia-600">Cəvahir</strong> — qiymətli daş-qaş</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-teal-200 shadow-sm text-sm"><strong class="text-teal-600">Mənsəb</strong> — vəzifə, rütbə</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-amber-200 shadow-sm text-sm"><strong class="text-amber-600">Cəlal</strong> — əzəmət, dəbdəbə</span>
+                <span class="dict-badge px-4 py-2 rounded-xl bg-white border border-pink-200 shadow-sm text-sm"><strong class="text-pink-600">Dilşad</strong> — şən, ürəyi şad</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER (Ən Son - Müəllif İmzası) -->
+    <footer class="relative z-10 mt-16 py-12 bg-gray-900 text-white text-center overflow-hidden">
+        <!-- Footer boya sıçraması -->
+        <div class="absolute inset-0 bg-gradient-to-r from-fuchsia-600/20 via-purple-600/20 to-amber-500/20 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10 space-y-3">
+            <p class="text-gray-400 text-xs sm:text-sm uppercase tracking-widest">Azərbaycan Ədəbiyyatı Təqdimatı</p>
+            <div class="h-px w-24 bg-gradient-to-r from-transparent via-pink-500 to-transparent mx-auto"></div>
+            <p class="text-sm text-gray-300 pt-2">Hazırladı:</p>
+            <h3 class="text-2xl sm:text-4xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-pink-400 to-purple-400">
+                MİRMEHDİ XUDİZADƏ
+            </h3>
+        </div>
+    </footer>
+
+</body>
+</html>
